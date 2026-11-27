@@ -1,0 +1,27 @@
+There are three levels of trust. Pick the lowest one that does the job.
+
+## 1. Web helper
+
+A web key only. No Linux login.
+
+- Can use whatever the web page offers, and nothing else.
+- Everyone with a key has the same access on the web page.
+
+## 2. SSH helper
+
+A Linux login in the `minecraft` group. No `sudo`.
+
+- Can change or break anything the `minecraft` user owns: worlds, mods, and the backups kept on this machine.
+- Can't touch anything root owns: the keys file, the audit log, the systemd units, or the separate backup copy.
+
+## 3. Owner
+
+`sudo` and root: the person who runs the machine.
+
+- Makes and revokes web keys.
+- Sets up the separate backup copy with `sudo MCSoffbox set <folder>`.
+- Owns the machine, and can do anything on it.
+
+A key belongs to whoever holds it. If someone shares their key, the audit log can't tell who used it, so give each person their own and revoke the ones that aren't needed any more.
+
+See [Setting up a helper](Setting-up-a-helper) for how to add and remove each kind.
