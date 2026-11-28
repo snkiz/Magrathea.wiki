@@ -17,7 +17,7 @@ New here? Start with the [install guide](https://github.com/snkiz/Magrathea/blob
 
 ## Running your servers
 
-- [Router settings](Router-settings-the-basics): letting friends outside your house join.
+- [Router settings](Router-settings:-the-basics): letting friends outside your house join.
 - [Mods uploaded by hand](Mods-uploaded-by-hand): what Magrathea doesn't track for you.
 
 ## Something wrong?
