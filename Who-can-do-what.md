@@ -9,14 +9,14 @@ A web key only. No Linux login.
 
 ## 2. SSH helper
 
-A Linux login in the `minecraft` group. No `sudo`.
+A Linux login in the `minecraft` group. No `sudo` (no admin privileges on the operating system).
 
 - Can change or break anything the `minecraft` user owns: worlds, mods, and the backups kept on this machine.
 - Can't touch anything root owns: the keys file, the audit log, the systemd units, or the separate backup copy.
 
 ## 3. Owner
 
-`sudo` and root: the person who runs the machine.
+`sudo` and root, the admin privileges on the operating system: the person who runs the machine. This is not the same as op in Minecraft, although that's powerful in its own right.
 
 - Makes and revokes web keys.
 - Sets up the separate backup copy with `sudo MCSoffbox set <folder>`.
