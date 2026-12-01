@@ -47,3 +47,20 @@ To see someone's groups:
 ```
 id <name>
 ```
+
+## Your own files in `/opt/minecraft`
+
+You don't have to be the `minecraft` user to work on a server's files. Once you're in the `minecraft` group (log out and back in after installing), you can add and edit files in `/opt/minecraft` yourself. They're owned by you until the next time the installer runs, and the server reads and writes them through the group.
+
+Two settings on every folder in there make that work:
+
+- **The group sticks** (the setgid bit, the `s` in `drwxrws---`): anything new made in a folder gets the folder's group, `minecraft`, not yours.
+- **New files are group read/write** (a default ACL, from the `acl` package): whatever your own settings would have given it.
+
+### The gotcha: `cp` gets these settings, `mv` does not
+
+Both settings only apply when a file is **created** in the folder. A copy (`cp`), a download, or saving from an editor makes a new file, so it comes out right.
+
+A move (`mv`) within the same disk doesn't create anything: it only renames the file. The file keeps the owner, group and permissions it already had, so it can end up in your own group, and unreadable to the server. Unpacking an archive with "keep permissions" (`tar -p`, or any tar run as root) does the same.
+
+So **copy files in, don't move them**. If a server complains it can't read something, check it with `ls -l`: the group should be `minecraft`, with `rw` for the group. Running `./MCSuser` again from the Magrathea folder fixes everything in `/opt/minecraft`: it makes the `minecraft` user the owner of every file there, with the right group and permissions.

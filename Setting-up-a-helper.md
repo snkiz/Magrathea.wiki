@@ -1,4 +1,4 @@
-A helper is someone you trust to help run your servers. There are two kinds, and [Who can do what](Who-can-do-what) explains the difference. Only you, the owner, can set either one up, because both need `sudo` (Admin).
+A helper is someone you trust to help run your servers. There are two kinds, and [Who can do what](Who-can-do-what) explains the difference. Only you, the operator, can set either one up, because both need `sudo` (Admin).
 
 ## A web helper (a web key only)
 
@@ -10,7 +10,7 @@ sudo MCSkey add <their name>
 
 This prints their key **once**. Only a scrambled copy (a hash) is kept, so it cannot be shown again. Give it to them privately.
 
-For now, a web helper can use the page at the server itself. Reaching it from other computers comes with HTTPS support, later.
+For now, a web helper uses the page at the server itself, or through a tunnel you open for them: see [Reaching the web page from another computer](Reaching-the-web-page-from-another-computer). Proper remote access comes later, with HTTPS.
 
 To take their access away:
 

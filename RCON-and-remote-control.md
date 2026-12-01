@@ -11,7 +11,7 @@ Minecraft has two ways to be controlled over the network:
 - Anyone who gets the password or secret has control of the server, and it keeps working after their web key is revoked.
 - What's sent through it isn't in Magrathea's audit log.
 
-So both are off unless you, the owner, allow them for a server. The web page can't turn them on or show their passwords. Every time a server starts, Magrathea switches off anything you haven't allowed.
+So both are off unless you, the operator, allow them for a server. The web page can't turn them on or show their passwords. Every time a server starts, Magrathea switches off anything you haven't allowed.
 
 This can't stop a mod, though: a mod is a program and can open its own network port.
 

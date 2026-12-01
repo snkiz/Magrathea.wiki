@@ -12,9 +12,9 @@ A web key only. No Linux login.
 A Linux login in the `minecraft` group. No `sudo` (no admin privileges on the operating system).
 
 - Can change or break anything the `minecraft` user owns: worlds, mods, and the backups kept on this machine.
-- Can't touch anything root owns: the keys file, the audit log, the systemd units, or the separate backup copy.
+- Can't change anything root owns: the Magrathea program, the keys file, the audit log, the systemd units, or the separate backup copy. They can read the keys file, but it only holds scrambled copies (hashes), not the keys.
 
-## 3. Owner
+## 3. Operator
 
 `sudo` and root, the admin privileges on the operating system: the person who runs the machine. This is not the same as op in Minecraft, although that's powerful in its own right.
 

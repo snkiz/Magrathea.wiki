@@ -1,4 +1,4 @@
-# letting friends in
+# Letting friends in
 
 Friends in your house can already join. Friends outside your house can't, until you tell your router to let them through to your server. This is called **port forwarding**. It sounds scary, but it's a form you fill in once.
 
