@@ -36,7 +36,17 @@ This ends their sessions at once. `sudo MCSkey list` shows who has a key, and `s
 
    (`-aG` adds the group and keeps the groups they already have.)
 
-What they can do today:
+### It's a whole account, not just server access
+
+`adduser` makes a full, ordinary Linux account. It is not the `minecraft` user: they sign in as themselves and keep their own files. The `minecraft` group adds the server access on top; apart from that, the account is the same as any other non-admin user's.
+
+- They can sign in at the machine's own login screen, not only over SSH. The first time they do, their home folder fills with the usual desktop folders.
+- If the machine has a remote desktop (RDP, VNC, RustDesk or similar), they can sign in through that too.
+- On a shared or family PC, they're one more person with their own desktop on it. They can see whatever any user on that machine can see: shared folders, and other programs' files that aren't kept private.
+
+So treat making an SSH helper as giving someone their own account on your computer. Give them a strong password, or better, an SSH key. If a whole account is more than you want to hand out, a web key (above) may fit better.
+
+What they can do with the servers today:
 
 - Change anything the `minecraft` user owns: server files, worlds, mods, and the backups kept on this machine.
 - Send a command to a server's console: `echo "say hello" > /run/MCS@<server>.stdin`

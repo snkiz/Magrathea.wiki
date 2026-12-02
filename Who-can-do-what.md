@@ -13,6 +13,7 @@ A Linux login in the `minecraft` group. No `sudo` (no admin privileges on the op
 
 - Can change or break anything the `minecraft` user owns: worlds, mods, and the backups kept on this machine.
 - Can't change anything root owns: the Magrathea program, the keys file, the audit log, the systemd units, or the separate backup copy. They can read the keys file, but it only holds scrambled copies (hashes), not the keys.
+- It's a full, ordinary account on the machine, not just a way into the servers: they can sign in at the login screen or by remote desktop like any other user.
 
 ## 3. Operator
 
