@@ -22,7 +22,7 @@ This ends their sessions at once. `sudo MCSkey list` shows who has a key, and `s
 
 ## An SSH helper (a Linux login)
 
-1. Make them an account. It asks you to set a password for them. It does **not** give them `sudo`.
+1. Make them an account. It asks you to set a password for them. It does **not** make them an admin: they can't use `sudo` to run anything as root.
 
    ```
    sudo adduser <name>
@@ -46,13 +46,17 @@ This ends their sessions at once. `sudo MCSkey list` shows who has a key, and `s
 
 So treat making an SSH helper as giving someone their own account on your computer. Give them a strong password, or better, an SSH key. If a whole account is more than you want to hand out, a web key (above) may fit better.
 
-What they can do with the servers today:
+What they can do with the servers:
 
+- Run the everyday Magrathea commands: `MCScreate`, `MCSimport`, `MCSconf`, `MCSfetch`, `MCSbackup`, `MCSstart` and `MCSstop`. They type them the usual way. `sudo` asks for **their own** password, and the command runs as the `minecraft` user, never as root. `sudo -l` shows them the list.
+- Use `MCShelp` and `MCSbrowse` as themselves, with no password.
 - Change anything the `minecraft` user owns: server files, worlds, mods, and the backups kept on this machine.
 - Send a command to a server's console: `echo "say hello" > /run/MCS@<server>.stdin`
 - See how a server is doing: `systemctl status MCS@<server>`
 
-What they can't do today: start or stop servers, run the `MCS` commands, read the console log, make or revoke keys, or touch the separate backup copy.
+Everything they run through those commands, and anything they add (a jar, a config), runs as the `minecraft` user, the same as a mod. So a helper can start, stop, change or delete any server, and the backups kept on this machine. That is why the [separate backup copy](Keeping-a-separate-backup) matters. `MCSconf` opens files for them in a locked-down editor (nano in restricted mode) that can save only that file and can't run other commands.
+
+What stays with you, the operator: deleting a server (`MCSdelete`), web keys (`MCSkey`), RCON (`MCSrcon`) and the separate backup copy (`MCSoffbox`). They also can't read the console log with `journalctl`. To let them see the console, give them a web key too.
 
 **Never give a helper Admin privileges on the operating system (`sudo`).** Anyone with `sudo` can do anything on the machine. ( This is not the same as OP privileges in Minecraft, although those are powerful in their own right.)
 
