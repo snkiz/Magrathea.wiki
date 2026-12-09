@@ -1,6 +1,6 @@
 When a new version of Magrathea is out, the web page shows a notice:
 
-> Magrathea 0.9 is out (you have 0.8). Nothing has been changed: updating is up to you.
+> Magrathea 0.10 is out (you have 0.9). Nothing has been changed: updating is up to you.
 
 The **Release notes** button opens the release's page on GitHub, so you can read what changed before you decide.
 
@@ -25,4 +25,4 @@ That stops the daily question to GitHub altogether. The setting is saved on the 
 
 ## Updating
 
-The [install guide](https://github.com/snkiz/Magrathea/blob/main/INSTALL.md#updating) has the steps. In short: get the new files, then run `./MCSuser` again. Your servers and backups are left alone.
+The [install guide](https://github.com/snkiz/Magrathea/blob/main/INSTALL.md#updating) has the steps. In short: get the new files, then run `./MCSuser` again, or install the newer .deb the same way you installed the first one. Your servers and backups are left alone.

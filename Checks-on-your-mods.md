@@ -27,4 +27,16 @@ When a mod needs another mod you don't have, the mod check shows one or two butt
 
 On the command line: `MCSfetch needs <server> <jar>`.
 
+### A mod carried twice
+
+Some mods carry other mods inside their own jar. Fabric API is dozens of small mods in one file, for example. If you also put one of those carried mods in the folder by itself, the server has two copies.
+
+Usually that's fine: the loader keeps one copy and starts. But some pairs clash and hang the server while it starts. ViaVersion beside ViaFabric does: ViaFabric brings its own ViaVersion.
+
+So the mod check warns about it, on the **Mods** tab, in the check before a start, and in the notices. If the server hangs while starting, remove the loose copy first: the mod that carries it brings its own.
+
+### A server that hangs while starting
+
+A start that hasn't finished in 5 minutes is stopped, and Magrathea doesn't try it again on its own. Before 0.10 it was tried again every 5 minutes, forever. The notices and the server's page say so, and **Show the last run** opens what the server printed before it was stopped. A crash after the server has started still restarts it, as before.
+
 See also [Mods uploaded by hand](Mods-uploaded-by-hand).

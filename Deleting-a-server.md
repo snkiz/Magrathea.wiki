@@ -43,6 +43,20 @@ To see what deleted servers left behind:
 MCSdelete backups
 ```
 
+The home page lists them too, in a **Deleted servers** card. It only shows up when there is something in it.
+
+## Putting it back
+
+Changed your mind? Press **Restore** on the Deleted servers card, or on the server computer:
+
+```
+MCSdelete restore <folder>
+```
+
+The server comes back under its old name, as it was when it was deleted. It comes back stopped, and start at boot stays off; switch that on again yourself if you want it. The final backup stays in the list until you delete it.
+
+It refuses if a server with that name exists now, or if something else uses its game port. It checks the backup the same way a normal restore does.
+
 ## Deleting the final backup for good
 
 When you're sure you won't want that world back:

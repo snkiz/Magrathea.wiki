@@ -9,7 +9,7 @@ Each set can **read** (r), **write** (w) and **execute** (x). For a folder, "exe
 ## Reading `ls -l`
 
 ```
-ls -l /etc/MCS
+ls -l /etc/opt/magrathea
 ```
 
 shows a line like this one:
@@ -33,8 +33,8 @@ Mods and plugins run as that user too, and so does the web page. Anything the `m
 
 Root is the machine's administrator. `sudo` runs a command as root, so it means admin privileges on the operating system. This is not the same as op in Minecraft, although that's powerful in its own right.
 
-- **The program** (`/opt/mcs`): so a mod cannot rewrite the web page or the tools.
-- **The keys file** (`/etc/MCS/keys.json`): so nothing running as `minecraft` can add a key. The `minecraft` group can read it, because the web page needs to check keys, but it only holds hashes, never the keys themselves.
+- **The program** (`/opt/magrathea`): so a mod cannot rewrite the web page or the tools.
+- **The keys file** (`/etc/opt/magrathea/keys.json`): so nothing running as `minecraft` can add a key. The `minecraft` group can read it, because the web page needs to check keys, but it only holds hashes, never the keys themselves.
 - **The audit log**: kept in the system journal, which the `minecraft` user cannot change. Read it with `sudo MCSkey audit`.
 - **The separate backup copy**: so a helper or a mod cannot delete it. See [Keeping a separate backup](Keeping-a-separate-backup).
 
